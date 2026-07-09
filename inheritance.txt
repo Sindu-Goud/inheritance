@@ -1,0 +1,91 @@
+Create a Vehicle base class with attributes for color, speed, and
+wheel_count, and methods for accelerate() and brake(). Derive two classes, 
+Car and Truck, from the Vehicle base class, each adding their own specific 
+attribute (e.g., number_of_doors for Car and cargo_capacity for Truck), and
+overriding the accelerate() method to reflect different acceleration behaviors.
+Implement a Motorcycle class that also inherits from Vehicle, but adds a
+unique method do_wheelie() and overrides the brake() method to simulate a different braking mechanism.
+
+# Base Class
+class Vehicle:
+    def __init__(self, color, speed, wheel_count):
+        self.color = color
+        self.speed = speed
+        self.wheel_count = wheel_count
+
+    def accelerate(self):
+        self.speed += 10
+        print(f"Vehicle accelerated. Current speed: {self.speed} km/h")
+
+    def brake(self):
+        self.speed -= 10
+        if self.speed < 0:
+            self.speed = 0
+        print(f"Vehicle slowed down. Current speed: {self.speed} km/h")
+
+
+# Derived Class - Car
+class Car(Vehicle):
+    def __init__(self, color, speed, wheel_count, number_of_doors):
+        super().__init__(color, speed, wheel_count)
+        self.number_of_doors = number_of_doors
+
+    def accelerate(self):
+        self.speed += 20
+        print(f"Car accelerates smoothly. Current speed: {self.speed} km/h")
+
+
+# Derived Class - Truck
+class Truck(Vehicle):
+    def __init__(self, color, speed, wheel_count, cargo_capacity):
+        super().__init__(color, speed, wheel_count)
+        self.cargo_capacity = cargo_capacity
+
+    def accelerate(self):
+        self.speed += 8
+        print(f"Truck accelerates slowly due to heavy load. Current speed: {self.speed} km/h")
+
+
+# Derived Class - Motorcycle
+class Motorcycle(Vehicle):
+    def __init__(self, color, speed, wheel_count):
+        super().__init__(color, speed, wheel_count)
+
+    def do_wheelie(self):
+        print("Motorcycle is doing a wheelie!")
+
+    def brake(self):
+        self.speed -= 15
+        if self.speed < 0:
+            self.speed = 0
+        print(f"Motorcycle uses disc brakes. Current speed: {self.speed} km/h")
+
+
+# --------------------
+# Creating Objects
+# --------------------
+
+car = Car("Red", 50, 4, 4)
+truck = Truck("Blue", 40, 6, "20 Tons")
+bike = Motorcycle("Black", 60, 2)
+
+# Car
+print("----- Car -----")
+print("Color:", car.color)
+print("Doors:", car.number_of_doors)
+car.accelerate()
+car.brake()
+
+# Truck
+print("\n----- Truck -----")
+print("Color:", truck.color)
+print("Cargo Capacity:", truck.cargo_capacity)
+truck.accelerate()
+truck.brake()
+
+# Motorcycle
+print("\n----- Motorcycle -----")
+print("Color:", bike.color)
+bike.accelerate()
+bike.do_wheelie()
+bike.brake()
